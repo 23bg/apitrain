@@ -1,0 +1,52 @@
+datasource db {
+    provider = "mongodb"
+    url      = env("DATABASE_URL")
+}
+
+generator client {
+    provider = "prisma-client-js"
+}
+
+model User {
+    id         String   @id @default(auto()) @map("_id") @db.ObjectId
+    email      String   @unique
+    apiKeyHash String
+    createdAt  DateTime @default(now())
+}
+
+model OtpCode {
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
+    email     String
+    code      String
+    expiresAt DateTime
+    createdAt DateTime @default(now())
+}
+
+model Api {
+    id          String   @id @default(auto()) @map("_id") @db.ObjectId
+    userId      String   @db.ObjectId
+    name        String
+    baseUrl     String
+    openapiJson Json
+    endpoints   Json
+    createdAt   DateTime @default(now())
+}
+
+model McpTool {
+    id             String   @id @default(auto()) @map("_id") @db.ObjectId
+    userId         String   @db.ObjectId
+    apiId          String   @db.ObjectId
+    toolName       String
+    toolSchemaJson Json
+    createdAt      DateTime @default(now())
+}
+
+model ToolCall {
+    id        String   @id @default(auto()) @map("_id") @db.ObjectId
+    userId    String   @db.ObjectId
+    toolName  String
+    inputJson Json
+    status    String
+    latencyMs Int?
+    createdAt DateTime @default(now())
+}
